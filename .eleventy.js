@@ -361,7 +361,7 @@ module.exports = function (eleventyConfig) {
 .marjan-footer-category-menu .marjan-footer-category>details[open]>summary::after{content:"−"}
 .marjan-footer-category-menu .marjan-footer-category>details .footer-category-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:4px 0 8px}
 }
-@media(min-width:761px){.marjan-footer-category-menu .marjan-footer-category>details>summary{display:none}.marjan-footer-category-menu .marjan-footer-category>details{display:contents}}
+@media(min-width:761px){.marjan-footer-category-menu .marjan-footer-category>details>summary{display:none}.marjan-footer-category-menu .marjan-footer-category>details{display:contents}.marjan-footer-category-menu .marjan-footer-category .footer-category-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px}}
 </style>
 <script>
 (function(){
