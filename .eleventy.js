@@ -383,6 +383,17 @@ module.exports = function (eleventyConfig) {
    details.appendChild(links);
    nav.appendChild(details);
  });
+ var desktopQuery=window.matchMedia("(min-width:761px)");
+ var syncFooterAccordions=function(event){
+   menu.querySelectorAll(".marjan-footer-category>details").forEach(function(details){
+     details.open=event.matches;
+   });
+ };
+ if(desktopQuery.addEventListener){
+   desktopQuery.addEventListener("change",syncFooterAccordions);
+ }else if(desktopQuery.addListener){
+   desktopQuery.addListener(syncFooterAccordions);
+ }
 })();
 </script>`;
     return content.replace("</body>", footerAccordionAssets + "\n</body>");
