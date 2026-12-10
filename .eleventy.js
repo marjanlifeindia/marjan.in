@@ -355,7 +355,7 @@ module.exports = function (eleventyConfig) {
 <style>
 @media(max-width:760px){
 .marjan-footer-category-menu .marjan-footer-category>details{width:100%;min-width:0}
-.marjan-footer-category-menu .marjan-footer-category>details>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;color:#fff;font-weight:700;padding:7px 0}
+.marjan-footer-category-menu .marjan-footer-category>details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;width:100%;cursor:pointer;list-style:none;color:#fff;font-weight:700;padding:7px 0;text-align:left}
 .marjan-footer-category-menu .marjan-footer-category>details>summary::-webkit-details-marker{display:none}
 .marjan-footer-category-menu .marjan-footer-category>details>summary::after{content:"+";font-size:20px;line-height:1}
 .marjan-footer-category-menu .marjan-footer-category>details[open]>summary::after{content:"−"}
