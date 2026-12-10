@@ -458,3 +458,35 @@ test("Baby Names search, letter filter, reset and Load More controls", async ({ 
   await expect(page.locator("#baby-name-result-count")).toHaveText("538 names");
   await expect(cards).toHaveCount(48);
 });
+
+
+test("footer category accordions collapse on mobile and expand on desktop", async ({ page }) => {
+  const groups = page.locator(".marjan-footer-category-menu .marjan-footer-category>details");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(groups).toHaveCount(8);
+  const productsSummary = groups.nth(6).locator("summary");
+  await expect(productsSummary).toHaveCSS("display", "grid");
+  await expect(productsSummary).toHaveCSS("grid-template-columns", /\d+px\s+\d+px/);
+  for (let i = 0; i < 8; i++) {
+    await expect(groups.nth(i)).not.toHaveAttribute("open", "");
+    await expect(groups.nth(i).locator(".footer-category-links a").first()).toBeHidden();
+  }
+
+  const firstGroup = groups.first();
+  await firstGroup.locator("summary").click();
+  await expect(firstGroup).toHaveAttribute("open", "");
+  await expect(firstGroup.locator(".footer-category-links a").first()).toBeVisible();
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (let i = 0; i < 8; i++) {
+    await expect(groups.nth(i)).toHaveAttribute("open", "");
+    await expect(groups.nth(i).locator(".footer-category-links a").first()).toBeVisible();
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (let i = 0; i < 8; i++) {
+    await expect(groups.nth(i)).not.toHaveAttribute("open", "");
+    await expect(groups.nth(i).locator(".footer-category-links a").first()).toBeHidden();
+  }
+});
