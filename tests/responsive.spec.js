@@ -465,6 +465,9 @@ test("footer category accordions collapse on mobile and expand on desktop", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(groups).toHaveCount(8);
+  const productsSummary = groups.nth(6).locator("summary");
+  await expect(productsSummary).toHaveCSS("display", "grid");
+  await expect(productsSummary).toHaveCSS("grid-template-columns", /\d+px\s+\d+px/);
   for (let i = 0; i < 8; i++) {
     await expect(groups.nth(i)).not.toHaveAttribute("open", "");
     await expect(groups.nth(i).locator(".footer-category-links a").first()).toBeHidden();
